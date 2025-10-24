@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akshay Raghavan V.G - Personal Portfolio</title>
+    
+    <style>
+        /* --- 1. Global Styles & Variables --- */
+        :root {
+            --primary-color: #0a4d68; /* Deep Blue */
+            --secondary-color: #088395; /* Teal */
+            --accent-color: #05BFDB;   /* Bright Cyan */
+            --bg-light: #f9f9f9;
+            --text-dark: #333333;
+            --text-light: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        section {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        /* --- 2. Header & Navigation --- */
+        header {
+            background-color: var(--text-light);
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- 3. Hero Section --- */
+        #hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        #hero h1 {
+            font-size: 3.5rem;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        #hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            padding: 14px 28px;
+            text-decoration: none;
+            border-radius: 50px; /* Pill shape */
+            font-weight: 700;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #04a9c1; /* Slightly darker cyan */
+            transform: scale(1.05);
+        }
+        
+        /* --- 4. About Me Section --- */
+        #about {
+            background-color: var(--text-light);
+        }
+        
+        #about .container {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            text-align: left;
+        }
+        
+        #about .about-content {
+            flex: 1;
+        }
+
+        #about .about-image {
+            flex: 1;
+            max-width: 400px;
+        }
+
+        #about img {
+            width: 100%;
+            border-radius: 50%; /* Makes the image a circle */
+            box-shadow: var(--shadow);
+            object-fit: cover;
+            aspect-ratio: 1 / 1;
+        }
+
+        /* --- 5. Skills Section (Replaced Projects) --- */
+        #skills .container {
+            text-align: center;
+        }
+
+        #skills h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .skill-card {
+            background-color: var(--text-light);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            text-align: left;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .skill-card h4 {
+            font-size: 1.4rem;
+            color: var(--secondary-color);
+        }
+
+        /* --- 6. Contact Section --- */
+        #contact {
+            background-color: var(--bg-light);
+            text-align: center;
+        }
+        
+        #contact h2 {
+            font-size: 2.5rem;
+        }
+        
+        #contact p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        /* --- 7. Footer --- */
+        footer {
+            background-color: var(--text-dark);
+            color: #aaa;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* --- 8. Responsive Design --- */
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            #hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            #hero p {
+                font-size: 1.1rem;
+            }
+            
+            #about .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="#" class="logo">Akshay Raghavan V.G</a>
+            <nav>
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero">
+            <h1>Hi, I'm Akshay Raghavan V.G</h1>
+            <p>I'm a Computer Science Student focused on building real-world applications.</p>
+            <a href="#about" class="cta-button">Learn More About Me</a>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                <div class="about-image">
+                    <img src="profile.jpg" alt="A photo of Akshay Raghavan V.G">
+                </div>
+                <div class="about-content">
+                    <h2>About Me</h2>
+                    <p>I am Akshay Raghavan V.G, an enthusiastic and dedicated student passionate about software development and programming. I have a strong interest in Java and Python, focusing on building efficient, real-world applications through logical thinking and problem-solving.</p>
+                    <p>I enjoy exploring new technologies, improving my coding skills through platforms like HackerRank and GitHub, and constantly learning to become a skilled software engineer. My goal is to contribute to innovative projects that make technology more impactful and user-friendly.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="skills">
+            <div class="container">
+                <h2>My Skills & Focus</h2>
+                <div class="skills-grid">
+                    
+                    <div class="skill-card">
+                        <h4>Java & Python</h4>
+                        <p>I have a strong interest in Java and Python, focusing on building efficient, real-world applications.</p>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <h4>Problem Solving</h4>
+                        <p>I enjoy exploring new technologies and improving my coding skills through logical thinking on platforms like HackerRank.</p>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <h4>Software Development</h4>
+                        <p>My goal is to contribute to innovative projects that make technology more impactful and user-friendly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <h2>Get In Touch</h2>
+                <p>I'm always open to new opportunities and collaborations. Feel free to send me an email!</p>
+                <a href="mailto:raghavanakshay25@gmail.com" class="cta-button">Email Me</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Akshay Raghavan V.G. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
+
